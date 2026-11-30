@@ -7,6 +7,7 @@
 Builds a client-facing NGINX reverse proxy and a backend web server, then restricts backend HTTP access to the proxy while keeping SELinux Enforcing and preserving the original client IP in backend logs.
 
 ![Status](https://img.shields.io/badge/Status-Verified%20Lab-brightgreen?style=for-the-badge)
+![Version](https://img.shields.io/badge/Version-v1.0.0-informational?style=for-the-badge)
 ![License](https://img.shields.io/badge/License-Not%20Specified-lightgrey?style=for-the-badge)
 ![Category](https://img.shields.io/badge/Category-Linux%20System%20Administration-blue?style=flat-square)
 ![Stack](https://img.shields.io/badge/Stack-CentOS%20Stream%2010%20%7C%20NGINX-informational?style=flat-square)
@@ -79,9 +80,11 @@ The icon strip uses supported `skillicons.dev` IDs. The Red Hat icon represents 
 
 ## Architecture
 
+> **SVG rendering note:** GitHub displays repository SVGs as images but does not play SVG animation in its repository viewer. The files below retain pure-SMIL motion for compatible standalone SVG viewers; expect static SVG artwork on GitHub. Each diagram also includes an expandable Mermaid source fallback.
+
 ### 1. Two-VM request path and trust boundary
 
-<div align="center"><img src="assets/diagrams/01-lab-architecture.svg" alt="Animated NGINX reverse proxy architecture showing client, proxy, backend, and firewall trust boundary" width="100%" /></div>
+<div align="center"><img src="assets/diagrams/01-lab-architecture.svg" alt="NGINX reverse proxy architecture showing client, proxy, backend, and firewall trust boundary" width="100%" /></div>
 
 <details>
 <summary><b>View Mermaid Source Diagram</b></summary>
@@ -100,7 +103,7 @@ flowchart LR
 
 ### 2. Forwarded headers and client-IP observability
 
-<div align="center"><img src="assets/diagrams/02-request-flow-and-logging.svg" alt="Animated request and response flow showing forwarded headers and proxy/backend log addresses" width="100%" /></div>
+<div align="center"><img src="assets/diagrams/02-request-flow-and-logging.svg" alt="Request and response flow showing forwarded headers and proxy/backend log addresses" width="100%" /></div>
 
 <details>
 <summary><b>View Mermaid Source Diagram</b></summary>
@@ -119,7 +122,7 @@ flowchart LR
 
 ### 3. End-to-end implementation and verification
 
-<div align="center"><img src="assets/diagrams/03-implementation-and-verification.svg" alt="Animated six-stage NGINX lab workflow from VMware network preparation through security hardening and verification" width="100%" /></div>
+<div align="center"><img src="assets/diagrams/03-implementation-and-verification.svg" alt="Six-stage NGINX lab workflow from VMware network preparation through security hardening and verification" width="100%" /></div>
 
 <details>
 <summary><b>View Mermaid Source Diagram</b></summary>
@@ -190,10 +193,22 @@ Expected: an NGINX listener on TCP port 80 (IPv4 and, where configured, IPv6).
 
 ### 3. Deploy the backend website and configuration
 
-The source website files are in [`site/backend/`](site/backend/). The backend document root used in the VM is `/var/www/nginx-backend`.
+The source website files are in [`site/backend/`](site/backend/). The backend document root used in the VM is `/var/www/nginx-backend`. The following transfer example assumes SSH/SCP is enabled and uses a normal VM account with `sudo` access; it does not require root SSH login. Run the first block from Git Bash at the repository root, replacing the account name.
+
+```bash
+VM_ADMIN_USER="your-vm-admin-user"
+scp -r site/backend "$VM_ADMIN_USER"@192.168.93.10:/tmp/
+scp configs/backend/00-log-format.conf configs/backend/backend.conf \
+  "$VM_ADMIN_USER"@192.168.93.10:/tmp/
+```
+
+On `nginx-backend`, install the transferred files and apply the read-only content permissions: 
 
 ```bash
 sudo install -d -o root -g root -m 0755 /var/www/nginx-backend
+sudo cp -r /tmp/backend/. /var/www/nginx-backend/
+sudo install -o root -g root -m 0644 /tmp/00-log-format.conf /etc/nginx/conf.d/00-log-format.conf
+sudo install -o root -g root -m 0644 /tmp/backend.conf /etc/nginx/conf.d/backend.conf
 sudo chown -R root:root /var/www/nginx-backend
 sudo find /var/www/nginx-backend -type d -exec chmod 755 {} \;
 sudo find /var/www/nginx-backend -type f -exec chmod 644 {} \;
@@ -219,9 +234,21 @@ Expected: existing pages return `200 OK`; the missing page returns `404 Not Foun
 
 ### 4. Configure the reverse proxy
 
-Copy [`configs/reverse-proxy/reverse-proxy.conf`](configs/reverse-proxy/reverse-proxy.conf) to `/etc/nginx/conf.d/reverse-proxy.conf` on `nginx-proxy`. The upstream group points to `192.168.93.10:80`.
+Copy [`configs/reverse-proxy/reverse-proxy.conf`](configs/reverse-proxy/reverse-proxy.conf) to `/etc/nginx/conf.d/reverse-proxy.conf` on `nginx-proxy`. From Git Bash at the repository root, transfer it with the same non-root SSH account used for the backend: 
 
-The proxy forwards the host and client context:
+```bash
+VM_ADMIN_USER="your-vm-admin-user"
+scp configs/reverse-proxy/reverse-proxy.conf \
+  "$VM_ADMIN_USER"@192.168.93.11:/tmp/
+```
+
+Then run on `nginx-proxy`: 
+
+```bash
+sudo install -o root -g root -m 0644 /tmp/reverse-proxy.conf /etc/nginx/conf.d/reverse-proxy.conf
+```
+
+The upstream group points to `192.168.93.10:80`. The proxy forwards the host and client context:
 
 | Header | Configured value | Meaning |
 |---|---|---|
