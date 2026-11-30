@@ -11,7 +11,7 @@ Builds a client-facing NGINX reverse proxy and a backend web server, then restri
 ![License](https://img.shields.io/badge/License-Not%20Specified-lightgrey?style=for-the-badge)
 ![Category](https://img.shields.io/badge/Category-Linux%20System%20Administration-blue?style=flat-square)
 ![Stack](https://img.shields.io/badge/Stack-CentOS%20Stream%2010%20%7C%20NGINX-informational?style=flat-square)
-[![Demo](https://img.shields.io/badge/Demo-View%20Screenshots-238636?style=for-the-badge)](#screenshots--demonstration)
+[![Demo](https://img.shields.io/badge/Demo-View%20Screenshots-238636?style=for-the-badge)](#screenshots-and-demonstration)
 
 <p><strong>Route. Restrict. Observe. Recover.</strong></p>
 
@@ -22,7 +22,7 @@ Builds a client-facing NGINX reverse proxy and a backend web server, then restri
   <a href="#tech-stack">Tech Stack</a> •
   <a href="#architecture">Architecture</a> •
   <a href="#implementation-walkthrough">Implementation</a> •
-  <a href="#screenshots--demonstration">Screenshots</a> •
+  <a href="#screenshots-and-demonstration">Screenshots</a> •
   <a href="#troubleshooting">Troubleshooting</a> •
   <a href="#roadmap">Roadmap</a>
 </p>
@@ -193,7 +193,7 @@ Expected: an NGINX listener on TCP port 80 (IPv4 and, where configured, IPv6).
 
 ### 3. Deploy the backend website and configuration
 
-The source website files are in [`site/backend/`](site/backend/). The backend document root used in the VM is `/var/www/nginx-backend`. The following transfer example assumes SSH/SCP is enabled and uses a normal VM account with `sudo` access; it does not require root SSH login. Run the first block from Git Bash at the repository root, replacing the account name.
+The backend website entry page is [`site/backend/index.html`](site/backend/index.html). The companion About page is [`site/backend/about.html`](site/backend/about.html), and its stylesheet is [`site/backend/css/style.css`](site/backend/css/style.css). The backend document root used in the VM is `/var/www/nginx-backend`.
 
 ```bash
 VM_ADMIN_USER="your-vm-admin-user"
@@ -447,7 +447,6 @@ The tree below reflects the live `main` branch at the time this README was prepa
 │   │   └── proxy-server-temporary-website.png
 │   ├── 05-firewalld-selinux-baseline.png
 │   ├── 05-reverse-proxy-configuration/
-│   │   ├── ADD-REMAINING-EVIDENCE.txt
 │   │   ├── backend-forwarded-client-ip-logs.png
 │   │   ├── reverse-proxy-about-page-from-windows.png
 │   │   ├── reverse-proxy-config-validation.png
@@ -456,7 +455,6 @@ The tree below reflects the live `main` branch at the time this README was prepa
 │   │   ├── selinux-upstream-connectivity.png
 │   │   └── troubleshooting-502-upstream-unavailable.png
 │   ├── 06-security-hardening/
-│   │   ├── ADD-REMAINING-EVIDENCE.txt
 │   │   ├── backend-firewalld-proxy-only-access.png
 │   │   ├── reverse-proxy-about-after-hardening.png
 │   │   ├── reverse-proxy-homepage-after-hardening.png
@@ -513,7 +511,7 @@ The tree below reflects the live `main` branch at the time this README was prepa
 - HTTP `200`, `304`, `404`, and `502` interpretation.
 - Controlled fault injection, root-cause diagnosis, and service recovery.
 
-## Screenshots & Demonstration
+## Screenshots and Demonstration
 
 The gallery below embeds **all 53 PNG screenshots currently tracked in `screenshots/`**. Each phase is collapsed by default to keep the README scannable while preserving the complete lab evidence.
 

@@ -1,4 +1,0 @@
-Optional additional evidence to capture from your own VMs:
-- backend-firewalld-proxy-only-access.png
-- selinux-upstream-connectivity.png
-- reverse-proxy-website-from-windows.png (if you prefer a fresh post-hardening capture)
