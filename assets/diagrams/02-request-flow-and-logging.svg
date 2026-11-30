@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1100" height="400" viewBox="0 0 1100 400" role="img" aria-labelledby="title desc">
+  <title id="title">NGINX request forwarding and client IP observability</title>
+  <desc id="desc">The browser connects to the proxy. The proxy adds forwarding headers and opens a separate TCP connection to the backend. Proxy and backend logs record different peer addresses.</desc>
+  <rect width="1100" height="400" fill="#0d1117"/>
+  <path d="M0 0 H1100" stroke="#30363d" stroke-width="1"/>
+  <path d="M0 4 H1100" stroke="#58a6ff" stroke-width="4"/>
+  
+<text x="42" y="44" fill="#8b949e" font-size="12" font-weight="700" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" text-anchor="start">02  /  REQUEST LIFECYCLE</text>
+<text x="42" y="78" fill="#f0f6fc" font-size="23" font-weight="700" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" text-anchor="start">Forward the request. Preserve the client context.</text>
+<text x="1055" y="48" fill="#8b949e" font-size="11" font-weight="600" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" text-anchor="end">REQUEST HEADERS / ACCESS LOGS</text>
+<rect x="42" y="120" width="248" height="170" rx="12" fill="#161b22" stroke="#58a6ff" stroke-width="1.5"/><rect x="43" y="121" width="246" height="5" rx="2.5" fill="#58a6ff"/><text x="60" y="154" fill="#f0f6fc" font-size="17" font-weight="700" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" text-anchor="start">BROWSER CLIENT</text>
+<text x="60" y="181" fill="#79c0ff" font-size="13" font-weight="500" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" text-anchor="start">GET /about.html</text>
+<text x="60" y="202" fill="#c9d1d9" font-size="13" font-weight="500" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" text-anchor="start">TCP peer: 192.168.93.1</text>
+<text x="60" y="223" fill="#c9d1d9" font-size="13" font-weight="500" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" text-anchor="start">Destination: proxy .11</text>
+<text x="60" y="244" fill="#8b949e" font-size="13" font-weight="500" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" text-anchor="start">Client sends no XFF</text>
+<circle cx="270" cy="145" r="5" fill="#58a6ff"><animate attributeName="opacity" values="0.45;1;0.45" dur="2.2s" repeatCount="indefinite"/></circle><rect x="426" y="120" width="286" height="170" rx="12" fill="#161b22" stroke="#d2a8ff" stroke-width="1.5"/><rect x="427" y="121" width="284" height="5" rx="2.5" fill="#d2a8ff"/><text x="444" y="154" fill="#f0f6fc" font-size="17" font-weight="700" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" text-anchor="start">PROXY  •  nginx-proxy</text>
+<text x="444" y="181" fill="#d2a8ff" font-size="13" font-weight="500" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" text-anchor="start">$remote_addr = 192.168.93.1</text>
+<text x="444" y="202" fill="#c9d1d9" font-size="13" font-weight="500" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" text-anchor="start">X-Real-IP = $remote_addr</text>
+<text x="444" y="223" fill="#c9d1d9" font-size="13" font-weight="500" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" text-anchor="start">X-Forwarded-For = $proxy_add...</text>
+<text x="444" y="244" fill="#c9d1d9" font-size="13" font-weight="500" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" text-anchor="start">X-Forwarded-Proto = $scheme</text>
+<circle cx="692" cy="145" r="5" fill="#d2a8ff"><animate attributeName="opacity" values="0.45;1;0.45" dur="2.2s" repeatCount="indefinite"/></circle><rect x="830" y="120" width="228" height="170" rx="12" fill="#161b22" stroke="#3fb950" stroke-width="1.5"/><rect x="831" y="121" width="226" height="5" rx="2.5" fill="#3fb950"/><text x="848" y="154" fill="#f0f6fc" font-size="17" font-weight="700" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" text-anchor="start">BACKEND ORIGIN</text>
+<text x="848" y="181" fill="#3fb950" font-size="13" font-weight="500" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" text-anchor="start">$remote_addr = 192.168.93.11</text>
+<text x="848" y="202" fill="#c9d1d9" font-size="13" font-weight="500" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" text-anchor="start">X-Forwarded-For = 192.168.93.1</text>
+<text x="848" y="223" fill="#c9d1d9" font-size="13" font-weight="500" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" text-anchor="start">$host = 192.168.93.11</text>
+<text x="848" y="244" fill="#8b949e" font-size="13" font-weight="500" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" text-anchor="start">HTTP response from proxy</text>
+<circle cx="1038" cy="145" r="5" fill="#3fb950"><animate attributeName="opacity" values="0.45;1;0.45" dur="2.2s" repeatCount="indefinite"/></circle><path d="M290 176 H407" fill="none" stroke="#58a6ff" stroke-width="2.3" stroke-dasharray="9 8" stroke-linecap="round"><animate attributeName="stroke-dashoffset" from="34" to="0" dur="1.7s" repeatCount="indefinite"/></path><path d="M399 170 L407 176 L399 182" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="353.0" y="163" fill="#58a6ff" font-size="11" font-weight="600" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" text-anchor="middle">client request</text>
+<circle cx="0" cy="0" r="9" fill="#58a6ff" opacity="0">
+          <animateMotion path="M 290 176 l 108 0" dur="3.2s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0;0.28;0.28;0" keyTimes="0;0.12;0.82;1" dur="3.2s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="0" cy="0" r="4" fill="#58a6ff" opacity="0">
+          <animateMotion path="M 290 176 l 108 0" dur="3.2s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.82;1" dur="3.2s" repeatCount="indefinite"/>
+        </circle><path d="M712 176 H811" fill="none" stroke="#d2a8ff" stroke-width="2.3" stroke-dasharray="9 8" stroke-linecap="round"><animate attributeName="stroke-dashoffset" from="34" to="0" dur="1.7s" repeatCount="indefinite"/></path><path d="M803 170 L811 176 L803 182" fill="none" stroke="#d2a8ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="766.0" y="163" fill="#d2a8ff" font-size="11" font-weight="600" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" text-anchor="middle">forwarded request</text>
+<circle cx="0" cy="0" r="9" fill="#d2a8ff" opacity="0">
+          <animateMotion path="M 712 176 l 90 0" dur="3.2s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0;0.28;0.28;0" keyTimes="0;0.12;0.82;1" dur="3.2s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="0" cy="0" r="4" fill="#d2a8ff" opacity="0">
+          <animateMotion path="M 712 176 l 90 0" dur="3.2s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.82;1" dur="3.2s" repeatCount="indefinite"/>
+        </circle><path d="M820 238 H721" fill="none" stroke="#3fb950" stroke-width="2.3" stroke-dasharray="9 8" stroke-linecap="round"><animate attributeName="stroke-dashoffset" from="34" to="0" dur="1.7s" repeatCount="indefinite"/></path><path d="M729 232 L721 238 L729 244" fill="none" stroke="#3fb950" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="766.0" y="225" fill="#3fb950" font-size="11" font-weight="600" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" text-anchor="middle">upstream response</text>
+<circle cx="0" cy="0" r="9" fill="#3fb950" opacity="0">
+          <animateMotion path="M 820 238 l -90 0" dur="3.6s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0;0.28;0.28;0" keyTimes="0;0.12;0.82;1" dur="3.6s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="0" cy="0" r="4" fill="#3fb950" opacity="0">
+          <animateMotion path="M 820 238 l -90 0" dur="3.6s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.82;1" dur="3.6s" repeatCount="indefinite"/>
+        </circle><path d="M416 238 H299" fill="none" stroke="#58a6ff" stroke-width="2.3" stroke-dasharray="9 8" stroke-linecap="round"><animate attributeName="stroke-dashoffset" from="34" to="0" dur="1.7s" repeatCount="indefinite"/></path><path d="M307 232 L299 238 L307 244" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="353.0" y="225" fill="#58a6ff" font-size="11" font-weight="600" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" text-anchor="middle">browser response</text>
+<circle cx="0" cy="0" r="9" fill="#58a6ff" opacity="0">
+          <animateMotion path="M 416 238 l -108 0" dur="3.6s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0;0.28;0.28;0" keyTimes="0;0.12;0.82;1" dur="3.6s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="0" cy="0" r="4" fill="#58a6ff" opacity="0">
+          <animateMotion path="M 416 238 l -108 0" dur="3.6s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.82;1" dur="3.6s" repeatCount="indefinite"/>
+        </circle><rect x="42" y="324" width="494" height="55" rx="9" fill="#161b22" stroke="#30363d"/><rect x="552" y="324" width="506" height="55" rx="9" fill="#161b22" stroke="#30363d"/><text x="60" y="345" fill="#8b949e" font-size="10" font-weight="700" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" text-anchor="start">PROXY ACCESS LOG</text>
+<text x="60" y="365" fill="#79c0ff" font-size="12" font-weight="600" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" text-anchor="start">remote_addr = 192.168.93.1</text>
+<text x="570" y="345" fill="#8b949e" font-size="10" font-weight="700" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" text-anchor="start">BACKEND ACCESS LOG</text>
+<text x="570" y="365" fill="#3fb950" font-size="12" font-weight="600" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" text-anchor="start">remote_addr = .11   •   client_ip = ".1"</text>
+</svg>

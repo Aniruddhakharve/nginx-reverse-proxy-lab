@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1100" height="400" viewBox="0 0 1100 400" role="img" aria-labelledby="title desc">
+  <title id="title">NGINX reverse proxy lab architecture</title>
+  <desc id="desc">Windows browser client reaches the NGINX reverse proxy on CentOS Stream 10. The proxy forwards requests to a backend NGINX server, and the backend firewall accepts HTTP only from the proxy address.</desc>
+  <rect width="1100" height="400" fill="#0d1117"/>
+  <path d="M0 0 H1100" stroke="#30363d" stroke-width="1"/>
+  <path d="M0 4 H1100" stroke="#58a6ff" stroke-width="4"/>
+  
+<text x="42" y="44" fill="#8b949e" font-size="12" font-weight="700" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" text-anchor="start">01  /  LAB ARCHITECTURE</text>
+<text x="42" y="78" fill="#f0f6fc" font-size="23" font-weight="700" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" text-anchor="start">One public-facing entry point. One restricted backend.</text>
+<text x="1055" y="48" fill="#8b949e" font-size="11" font-weight="600" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" text-anchor="end">CENTOS STREAM 10  •  NGINX 1.26.3</text>
+<rect x="45" y="135" width="240" height="145" rx="12" fill="#161b22" stroke="#58a6ff" stroke-width="1.5"/><rect x="46" y="136" width="238" height="5" rx="2.5" fill="#58a6ff"/><text x="63" y="169" fill="#f0f6fc" font-size="17" font-weight="700" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" text-anchor="start">CLIENT / WINDOWS</text>
+<text x="63" y="196" fill="#8b949e" font-size="13" font-weight="500" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" text-anchor="start">VMnet8 host adapter</text>
+<text x="63" y="217" fill="#79c0ff" font-size="13" font-weight="500" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" text-anchor="start">192.168.93.1</text>
+<text x="63" y="238" fill="#c9d1d9" font-size="13" font-weight="500" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" text-anchor="start">Browser via HTTP :80</text>
+<circle cx="265" cy="160" r="5" fill="#58a6ff"><animate attributeName="opacity" values="0.45;1;0.45" dur="2.2s" repeatCount="indefinite"/></circle><rect x="430" y="118" width="270" height="178" rx="12" fill="#161b22" stroke="#d2a8ff" stroke-width="1.5"/><rect x="431" y="119" width="268" height="5" rx="2.5" fill="#d2a8ff"/><text x="448" y="152" fill="#f0f6fc" font-size="17" font-weight="700" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" text-anchor="start">NGINX REVERSE PROXY</text>
+<text x="448" y="179" fill="#d2a8ff" font-size="13" font-weight="500" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" text-anchor="start">nginx-proxy  •  .11</text>
+<text x="448" y="200" fill="#c9d1d9" font-size="13" font-weight="500" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" text-anchor="start">listen 80  |  proxy_pass</text>
+<text x="448" y="221" fill="#c9d1d9" font-size="13" font-weight="500" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" text-anchor="start">upstream: .10:80</text>
+<text x="448" y="242" fill="#3fb950" font-size="13" font-weight="500" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" text-anchor="start">SELinux: Enforcing</text>
+<circle cx="680" cy="143" r="5" fill="#d2a8ff"><animate attributeName="opacity" values="0.45;1;0.45" dur="2.2s" repeatCount="indefinite"/></circle><rect x="820" y="135" width="240" height="145" rx="12" fill="#161b22" stroke="#3fb950" stroke-width="1.5"/><rect x="821" y="136" width="238" height="5" rx="2.5" fill="#3fb950"/><text x="838" y="169" fill="#f0f6fc" font-size="17" font-weight="700" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" text-anchor="start">BACKEND ORIGIN</text>
+<text x="838" y="196" fill="#3fb950" font-size="13" font-weight="500" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" text-anchor="start">nginx-backend  •  .10</text>
+<text x="838" y="217" fill="#c9d1d9" font-size="13" font-weight="500" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" text-anchor="start">/var/www/nginx-backend</text>
+<text x="838" y="238" fill="#c9d1d9" font-size="13" font-weight="500" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" text-anchor="start">HTTP :80 from proxy only</text>
+<circle cx="1040" cy="160" r="5" fill="#3fb950"><animate attributeName="opacity" values="0.45;1;0.45" dur="2.2s" repeatCount="indefinite"/></circle><path d="M285 190 H411" fill="none" stroke="#58a6ff" stroke-width="2.3" stroke-dasharray="9 8" stroke-linecap="round"><animate attributeName="stroke-dashoffset" from="34" to="0" dur="1.7s" repeatCount="indefinite"/></path><path d="M403 184 L411 190 L403 196" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="352.5" y="177" fill="#58a6ff" font-size="11" font-weight="600" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" text-anchor="middle">HTTP request</text>
+<circle cx="0" cy="0" r="9" fill="#58a6ff" opacity="0">
+          <animateMotion path="M 285 190 l 117 0" dur="3.2s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0;0.28;0.28;0" keyTimes="0;0.12;0.82;1" dur="3.2s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="0" cy="0" r="4" fill="#58a6ff" opacity="0">
+          <animateMotion path="M 285 190 l 117 0" dur="3.2s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.82;1" dur="3.2s" repeatCount="indefinite"/>
+        </circle><path d="M710 190 H801" fill="none" stroke="#3fb950" stroke-width="2.3" stroke-dasharray="9 8" stroke-linecap="round"><animate attributeName="stroke-dashoffset" from="34" to="0" dur="1.7s" repeatCount="indefinite"/></path><path d="M793 184 L801 190 L793 196" fill="none" stroke="#3fb950" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="760.0" y="177" fill="#3fb950" font-size="11" font-weight="600" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" text-anchor="middle">upstream request</text>
+<circle cx="0" cy="0" r="9" fill="#3fb950" opacity="0">
+          <animateMotion path="M 710 190 l 82 0" dur="3.2s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0;0.28;0.28;0" keyTimes="0;0.12;0.82;1" dur="3.2s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="0" cy="0" r="4" fill="#3fb950" opacity="0">
+          <animateMotion path="M 710 190 l 82 0" dur="3.2s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.82;1" dur="3.2s" repeatCount="indefinite"/>
+        </circle><path d="M810 242 H719" fill="none" stroke="#3fb950" stroke-width="2.3" stroke-dasharray="9 8" stroke-linecap="round"><animate attributeName="stroke-dashoffset" from="34" to="0" dur="1.7s" repeatCount="indefinite"/></path><path d="M727 236 L719 242 L727 248" fill="none" stroke="#3fb950" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="760.0" y="229" fill="#3fb950" font-size="11" font-weight="600" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" text-anchor="middle">backend response</text>
+<circle cx="0" cy="0" r="9" fill="#3fb950" opacity="0">
+          <animateMotion path="M 810 242 l -82 0" dur="3.8s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0;0.28;0.28;0" keyTimes="0;0.12;0.82;1" dur="3.8s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="0" cy="0" r="4" fill="#3fb950" opacity="0">
+          <animateMotion path="M 810 242 l -82 0" dur="3.8s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.82;1" dur="3.8s" repeatCount="indefinite"/>
+        </circle><path d="M420 242 H294" fill="none" stroke="#58a6ff" stroke-width="2.3" stroke-dasharray="9 8" stroke-linecap="round"><animate attributeName="stroke-dashoffset" from="34" to="0" dur="1.7s" repeatCount="indefinite"/></path><path d="M302 236 L294 242 L302 248" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="352.5" y="229" fill="#58a6ff" font-size="11" font-weight="600" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" text-anchor="middle">client response</text>
+<circle cx="0" cy="0" r="9" fill="#58a6ff" opacity="0">
+          <animateMotion path="M 420 242 l -117 0" dur="3.8s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0;0.28;0.28;0" keyTimes="0;0.12;0.82;1" dur="3.8s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="0" cy="0" r="4" fill="#58a6ff" opacity="0">
+          <animateMotion path="M 420 242 l -117 0" dur="3.8s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.82;1" dur="3.8s" repeatCount="indefinite"/>
+        </circle><rect x="45" y="325" width="1015" height="43" rx="9" fill="#161b22" stroke="#30363d"/><text x="65" y="352" fill="#8b949e" font-size="11" font-weight="700" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" text-anchor="start">BACKEND FIREWALL</text>
+<text x="235" y="352" fill="#3fb950" font-size="13" font-weight="600" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" text-anchor="start">rich rule: source 192.168.93.11  |  TCP/80  ACCEPT</text>
+<text x="1038" y="352" fill="#d2a8ff" font-size="11" font-weight="600" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" text-anchor="end">httpd_can_network_connect = on (proxy)</text>
+</svg>
