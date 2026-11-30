@@ -1,0 +1,4 @@
+Add the terminal screenshot showing the backend access log with both values visible:
+- remote address: 192.168.93.11 (the reverse proxy)
+- client_ip="192.168.93.1" (the forwarded Windows client)
+Suggested filename: backend-forwarded-client-ip-logs.png
