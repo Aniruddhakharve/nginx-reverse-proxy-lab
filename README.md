@@ -8,9 +8,9 @@ Builds a client-facing NGINX reverse proxy and a backend web server, then restri
 
 ![Status](https://img.shields.io/badge/Status-Verified%20Lab-brightgreen?style=for-the-badge)
 ![Version](https://img.shields.io/badge/Version-v1.0.0-informational?style=for-the-badge)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-![Category](https://img.shields.io/badge/Category-Linux%20System%20Administration-blue?style=flat-square)
-![Stack](https://img.shields.io/badge/Stack-CentOS%20Stream%2010%20%7C%20NGINX-informational?style=flat-square)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)](LICENSE)
+![Category](https://img.shields.io/badge/Category-Linux%20System%20Administration-blue?style=for-the-badge)
+![Stack](https://img.shields.io/badge/Stack-CentOS%20Stream%2010%20%7C%20NGINX-informational?style=for-the-badge)
 [![Demo](https://img.shields.io/badge/Demo-View%20Screenshots-238636?style=for-the-badge)](#screenshots-and-demonstration)
 
 <p><strong>Route. Restrict. Observe. Recover.</strong></p>
