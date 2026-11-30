@@ -8,7 +8,7 @@ Builds a client-facing NGINX reverse proxy and a backend web server, then restri
 
 ![Status](https://img.shields.io/badge/Status-Verified%20Lab-brightgreen?style=for-the-badge)
 ![Version](https://img.shields.io/badge/Version-v1.0.0-informational?style=for-the-badge)
-![License](https://img.shields.io/badge/License-Not%20Specified-lightgrey?style=for-the-badge)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 ![Category](https://img.shields.io/badge/Category-Linux%20System%20Administration-blue?style=flat-square)
 ![Stack](https://img.shields.io/badge/Stack-CentOS%20Stream%2010%20%7C%20NGINX-informational?style=flat-square)
 [![Demo](https://img.shields.io/badge/Demo-View%20Screenshots-238636?style=for-the-badge)](#screenshots-and-demonstration)
@@ -725,6 +725,7 @@ Do not add duplicate mappings blindly. Use the exact path that NGINX is configur
 - [x] Verify end-to-end HTTP behavior and backend forwarded-client logging.
 - [x] Reproduce, diagnose, and recover from a 502 upstream outage.
 - [x] Document the workflow, troubleshooting runbooks, and screenshot evidence.
+- [x] Add the MIT License to the repository.
 
 ### Next improvements
 
@@ -734,7 +735,6 @@ Do not add duplicate mappings blindly. Use the exact path that NGINX is configur
 - [ ] Extend the upstream pool to multiple backends and test health/failure behavior.
 - [ ] Add centralized log collection, metrics, and alerting.
 - [ ] Evaluate a narrower SELinux policy for outbound upstream connections.
-- [ ] Add a repository license after choosing the intended reuse terms.
 
 ---
 
