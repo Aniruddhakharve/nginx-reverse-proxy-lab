@@ -54,10 +54,15 @@ The lab was executed with NGINX `1.26.3` (`nginx-1.26.3-16.el10.x86_64` observed
 ## Tech Stack
 
 <div align="center">
-  <img src="https://skillicons.dev/icons?i=linux,redhat" alt="Linux and RedHat" />
-  <img src="https://jsdelivr.net" width="48" height="48" alt="Nginx" />
-  <img src="https://skillicons.dev" alt="Bash, HTML, CSS, Git" />
+
+![Linux and RedHat](https://skillicons.dev)
+![Nginx](https://githubusercontent.com)
+![Bash, HTML, CSS, Git](https://skillicons.dev)
+
 </div>
+
+
+
 
 
 The icon strip uses supported `skillicons.dev` IDs. The Red Hat icon represents the RHEL-family environment; the actual OS used here is **CentOS Stream 10**, not RHEL.
