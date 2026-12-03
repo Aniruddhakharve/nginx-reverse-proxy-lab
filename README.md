@@ -55,7 +55,7 @@ The lab was executed with NGINX `1.26.3` (`nginx-1.26.3-16.el10.x86_64` observed
 
 <div align="center">
 
-[![My Skills](https://skillicons.dev/icons?i=linux,redhat,nginx,bash,html,css,git)](https://skillicons.dev)
+[![My Skills](https://skillicons.dev/icons?i=linux,redhat,Nginx,bash,html,css,git)](https://skillicons.dev)
 
 </div>
 
