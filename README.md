@@ -54,11 +54,10 @@ The lab was executed with NGINX `1.26.3` (`nginx-1.26.3-16.el10.x86_64` observed
 ## Tech Stack
 
 <div align="center">
-  <img src="https://skillicons.dev" alt="Linux and RedHat" />
-  <img src="https://githubusercontent.com" width="48" height="48" alt="Nginx" />
-  <img src="https://skillicons.dev" alt="Bash, HTML, CSS, Git" />
-</div>
 
+[![My Skills](https://skillicons.dev/icons?i=linux,redhat,nginx,bash,html,css,git)](https://skillicons.dev)
+
+</div>
 
 
 
